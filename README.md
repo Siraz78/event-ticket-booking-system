@@ -137,7 +137,7 @@ Latest verified test results:
 
 - **AI Tools Used:** Gemini (Antigravity coding assistant).
 - **How AI Was Used:**
-  - Structured the full-stack project layout using intermediate-level Express, SQLite, React, and Tailwind CSS patterns.
-  - Applied a Test-Driven Development (Red-Green-Refactor) workflow by writing Jest + Supertest specifications before implementing controllers and routes.
-  - Built the React frontend components (`AuthForm`, `Navbar`, `SearchBar`, `EventCard`, `MyBookings`, `AdminPanel`) and diagnosed a Windows Rollup native-binary build block by configuring `@rollup/wasm-node`.
-- **Reflection:** Using AI sped up boilerplate creation, test coverage design, and frontend component iteration while keeping the codebase simple, modular, and easy to follow. Every generated endpoint and UI flow was verified by running the automated test suite and Vite production build.
+  - Brainstormed the REST API endpoint structure and SQLite table schema before writing code.
+  - Generated initial boilerplate for Express routes, Jest/Supertest test templates, and React Tailwind form layouts, which I reviewed and adjusted to fit the business rules.
+  - Helped troubleshoot a Windows Application Control issue during the Vite build by suggesting the `@rollup/wasm-node` package configuration.
+- **Reflection:** Using AI for boilerplate generation, test-case brainstorming, and debugging saved time during setup and allowed me to focus on core validation rules, transactional booking logic, and overall integration. All behavior was verified directly through the Jest test suite and Vite build.
