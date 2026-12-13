@@ -115,6 +115,20 @@ cd frontend
 npm run build
 ```
 
+## Screenshots
+
+### Login & Registration
+![Login Screen](screenshots/Screenshot%202026-12-13%20204428.png)
+
+### Upcoming Events Dashboard & Search
+![Upcoming Events Dashboard](screenshots/Screenshot%202026-12-13%20204407.png)
+
+### My Bookings
+![My Bookings](screenshots/Screenshot%202026-12-13%20204413.png)
+
+### Admin Panel
+![Admin Panel](screenshots/Screenshot%202026-12-13%20204422.png)
+
 ## Test Report
 
 Run the backend test suite with coverage:
