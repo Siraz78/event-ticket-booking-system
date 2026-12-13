@@ -3,6 +3,7 @@ const cors = require("cors");
 const { getDatabase } = require("./config/database");
 const authRoutes = require("./routes/authRoutes");
 const eventRoutes = require("./routes/eventRoutes");
+const bookingRoutes = require("./routes/bookingRoutes");
 
 function createApp() {
   getDatabase();
@@ -17,6 +18,7 @@ function createApp() {
 
   app.use("/api/auth", authRoutes);
   app.use("/api/events", eventRoutes);
+  app.use("/api/bookings", bookingRoutes);
 
   app.use((req, res) => {
     res.status(404).json({ error: "Route not found" });
