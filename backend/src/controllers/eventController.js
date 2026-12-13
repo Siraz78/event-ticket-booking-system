@@ -1,28 +1,24 @@
 const { getDatabase } = require("../config/database");
-
-function parsePositiveNumber(value) {
-  const num = Number(value);
-  return Number.isFinite(num) && num >= 0 ? num : null;
-}
-
-function parseNonNegativeInt(value) {
-  const num = Number(value);
-  return Number.isInteger(num) && num >= 0 ? num : null;
-}
+const {
+  isNonEmptyString,
+  parseNonNegativeNumber,
+  parseNonNegativeInt,
+  parsePositiveInt
+} = require("../utils/validators");
 
 function createEvent(req, res) {
   const { event_code, name, venue, category, date_time, ticket_price, seats_available } = req.body;
 
-  if (!event_code || !String(event_code).trim()) {
+  if (!isNonEmptyString(event_code)) {
     return res.status(400).json({ error: "Event code is required" });
   }
-  if (!name || !String(name).trim()) {
+  if (!isNonEmptyString(name)) {
     return res.status(400).json({ error: "Event name is required" });
   }
-  if (!venue || !String(venue).trim()) {
+  if (!isNonEmptyString(venue)) {
     return res.status(400).json({ error: "Venue is required" });
   }
-  if (!category || !String(category).trim()) {
+  if (!isNonEmptyString(category)) {
     return res.status(400).json({ error: "Category is required" });
   }
 
@@ -31,7 +27,7 @@ function createEvent(req, res) {
     return res.status(400).json({ error: "A valid event date and time is required" });
   }
 
-  const parsedPrice = parsePositiveNumber(ticket_price);
+  const parsedPrice = parseNonNegativeNumber(ticket_price);
   if (parsedPrice === null) {
     return res.status(400).json({ error: "Ticket price must be a non-negative number" });
   }
@@ -139,8 +135,8 @@ function searchEvents(req, res) {
 }
 
 function updateEvent(req, res) {
-  const eventId = Number(req.params.id);
-  if (!Number.isInteger(eventId) || eventId <= 0) {
+  const eventId = parsePositiveInt(req.params.id);
+  if (!eventId) {
     return res.status(400).json({ error: "Invalid event ID" });
   }
 
@@ -188,7 +184,7 @@ function updateEvent(req, res) {
 
   let nextPrice = existing.ticket_price;
   if (req.body.ticket_price !== undefined) {
-    const parsedPrice = parsePositiveNumber(req.body.ticket_price);
+    const parsedPrice = parseNonNegativeNumber(req.body.ticket_price);
     if (parsedPrice === null) {
       return res.status(400).json({ error: "Ticket price must be a non-negative number" });
     }
@@ -215,8 +211,8 @@ function updateEvent(req, res) {
 }
 
 function deleteEvent(req, res) {
-  const eventId = Number(req.params.id);
-  if (!Number.isInteger(eventId) || eventId <= 0) {
+  const eventId = parsePositiveInt(req.params.id);
+  if (!eventId) {
     return res.status(400).json({ error: "Invalid event ID" });
   }
 

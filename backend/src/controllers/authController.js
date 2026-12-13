@@ -1,6 +1,7 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { getDatabase } = require("../config/database");
+const { isNonEmptyString, isValidEmail } = require("../utils/validators");
 
 function getJwtSecret() {
   return process.env.JWT_SECRET || "event_booking_secret_key";
@@ -17,12 +18,11 @@ function createToken(user) {
 function register(req, res) {
   const { name, email, password, role } = req.body;
 
-  if (!name || typeof name !== "string" || !name.trim()) {
+  if (!isNonEmptyString(name)) {
     return res.status(400).json({ error: "Name is required" });
   }
 
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!email || typeof email !== "string" || !emailRegex.test(email.trim())) {
+  if (!isValidEmail(email)) {
     return res.status(400).json({ error: "A valid email is required" });
   }
 
