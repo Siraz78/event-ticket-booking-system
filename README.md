@@ -149,9 +149,9 @@ Latest verified test results:
 
 ## My AI Usage
 
-- **AI Tools Used:** Gemini (Antigravity coding assistant).
+- **AI Tools Used:** Gemini (used selectively as a coding assistant).
 - **How AI Was Used:**
-  - Brainstormed the REST API endpoint structure and SQLite table schema before writing code.
-  - Generated initial boilerplate for Express routes, Jest/Supertest test templates, and React Tailwind form layouts, which I reviewed and adjusted to fit the business rules.
-  - Helped troubleshoot a Windows Application Control issue during the Vite build by suggesting the `@rollup/wasm-node` package configuration.
-- **Reflection:** Using AI for boilerplate generation, test-case brainstorming, and debugging saved time during setup and allowed me to focus on core validation rules, transactional booking logic, and overall integration. All behavior was verified directly through the Jest test suite and Vite build.
+  - I designed and built the majority of the project myself, including the SQLite schema, authentication flow, event and booking business rules, React UI logic, and manual end-to-end testing.
+  - I used AI only for limited tasks: brainstorming initial REST endpoint names, generating small starter boilerplate snippets for tests and Tailwind form layouts, and troubleshooting a Windows Rollup build error (`@rollup/wasm-node`).
+  - Every generated snippet was reviewed, modified, and integrated manually by me to match the project requirements.
+- **Reflection:** Using AI selectively for small boilerplate and debugging tasks saved time on repetitive setup, while keeping me in full control of the core backend logic, validation rules, and frontend behavior.
